@@ -1,0 +1,195 @@
+<mvc:View
+    controllerName="projectmonitor.controller.ProjectDetail"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+>
+    <ObjectPageLayout
+        id="idProjectObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle id="idProjectObjectPageDynamicHeaderTitle">
+                <expandedHeading>
+                    <m:Title
+                        id="idProjectDetailsExpandedTitle"
+                        text="{i18n>projectDetailTitle}"
+                        wrapping="true"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:FlexBox
+                        id="idProjectSnappedFlexBox"
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:FlexBox
+                            id="idProjectSnappedInnerFlexBox"
+                            wrap="NoWrap"
+                            fitContainer="true"
+                            alignItems="Center"
+                            class="sapUiTinyMarginEnd"
+                        >
+                            <m:Avatar
+                                id="idProjectSnappedAvatar"
+                                src="https://sdk.openui5.org/{products>ProductPicUrl}"
+                                displaySize="S"
+                                displayShape="Square"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <m:Title
+                                id="idCustomerNameSnappedTitle"
+                                text="{CustomerName}"
+                                wrapping="true"
+                            />
+                        </m:FlexBox>
+                    </m:FlexBox>
+                </snappedHeading>
+
+                <navigationActions>
+                    <m:OverflowToolbarButton
+                        id="idProjectFullScreenOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://full-screen"
+                        press=".handleFullScreen"
+                        tooltip="{i18n>tooltipFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/fullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idProjectExitFullOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://exit-full-screen"
+                        press=".handleExitFullScreen"
+                        tooltip="{i18n>tooltipExitFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/exitFullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idProjectCloseOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press=".handleClose"
+                        tooltip="{i18n>tooltipCloseColumn}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </navigationActions>
+
+                <actions>
+                    <m:ToggleButton
+                        id="idEditProjectToggleButton"
+                        text="{i18n>actionEdit}"
+                        type="Emphasized"
+                        press=".onEditToggleButtonPress"
+                    />
+                    <m:Button
+                        id="idActionProjectButton"
+                        icon="sap-icon://action"
+                        type="Transparent"
+                    />
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox
+                id="idProjectHeaderFlexBox"
+                wrap="Wrap"
+                fitContainer="true"
+                alignItems="Stretch"
+            >
+                <m:Avatar
+                    id="idProjectHeaderAvatar"
+                    src="https://sdk.openui5.org/{products>ProductPicUrl}"
+                    displaySize="L"
+                    displayShape="Square"
+                    class="sapUiTinyMarginEnd"
+                />
+
+                <m:VBox id="idProjectProgressVBox" class="sapUiSmallMarginEnd">
+                    <m:Label id="idProgressProjectLabel" text="{i18n>projectDetailProgress}" />
+                    <m:ProgressIndicator
+                        id="idProjectProgressIndicator"
+                        percentValue="{Progress}"
+                        displayValue="{Progress}%"
+                        showValue="true"
+                        state="{= ${Progress} > 75 ? 'Success' : (${Progress} > 40 ? 'Warning' : 'Error') }"
+                        width="150px"
+                    />
+                </m:VBox>
+                <m:ObjectStatus
+                    id="idCustomerNameObjectStatus"
+                    title="{i18n>projectDetailCustomer}"
+                    text="{CustomerName}"
+                    class="sapUiSmallMarginEnd"
+                />
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection id="idProjectObjectPageSection" title="{i18n>projectDetailSectionGeneral}">
+                <subSections>
+                    <ObjectPageSubSection id="idProjectObjectPageSubSection">
+                        <blocks>
+                            <form:SimpleForm
+                                id="idProjectSimpleForm"
+                                maxContainerCols="2"
+                                editable="{= ${viewState>/isEditable} === true }"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="2"
+                                columnsM="2"
+                            >
+                                <form:content>
+                                    <m:Label id="idProjectIDLabel" text="{i18n>projectDetailFieldID}" />
+                                    <m:Input id="idNodeIDInput" value="{NodeID}" editable="false" />
+
+                                    <m:Label id="idDescriptionProjectLabel" text="{i18n>projectDetailFieldDescription}" />
+                                    <m:Input id="idDescriptionProjectInput" value="{Description}" editable="{= ${viewState>/isEditable} === true }" />
+
+                                    <m:Label id="idProjectManagerLabel" text="{i18n>projectDetailFieldManager}" />
+                                    <m:Input id="idProjectManagerInput" value="{ProjectManager}" editable="{= ${viewState>/isEditable} === true }" />
+                                    
+                                    <m:Label id="idStatusProjectLabel" text="{i18n>projectDetailFieldStatus}" />
+                                    <m:Input 
+                                        id="idStatusInput" 
+                                        value="{Status}" 
+                                        editable="{= ${viewState>/isEditable} === true }" 
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+
+        <footer>
+            <m:OverflowToolbar id="idProjectOverflowToolbar">
+                <m:ToolbarSpacer id="idProjectToolbarSpacer" />
+                <m:Button
+                    id="idSaveProjectButton"
+                    type="Accept"
+                    text="{i18n>actionSave}"
+                    press=".onSaveButtonPress"
+                />
+                <m:Button
+                    id="idCancelProjectButton"
+                    type="Reject"
+                    text="{i18n>actionCancel}"
+                    press=".onCancelButtonPress"
+                />
+            </m:OverflowToolbar>
+        </footer>
+    </ObjectPageLayout>
+</mvc:View>

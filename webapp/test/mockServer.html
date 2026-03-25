@@ -1,0 +1,25 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Monitor - Mock Server</title>
+
+    <script id="sap-ui-bootstrap"
+        src="../resources/sap-ui-core.js"
+        data-sap-ui-resource-roots='{
+            "projectmonitor": "../"
+        }'
+        data-sap-ui-on-init="module:projectmonitor/test/initMockServer"
+        data-sap-ui-compat-version="edge"
+        data-sap-ui-async="true">
+    </script>
+</head>
+<body class="sapUiBody">
+    <div data-sap-ui-component 
+         data-name="projectmonitor" 
+         data-id="container" 
+         data-settings='{"id" : "projectmonitor"}'>
+    </div>
+</body>
+</html>

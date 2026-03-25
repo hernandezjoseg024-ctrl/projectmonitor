@@ -1,0 +1,224 @@
+<mvc:View
+    controllerName="projectmonitor.controller.AddOnDetail"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+>
+    <ObjectPageLayout
+        id="idAddonObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle
+                id="idAddonObjectPageDynamicHeaderTitle"
+            >
+                <expandedHeading>
+                    <m:Title
+                        id="idAddOnDetailsExpandedTitle"
+                        text="{i18n>addonDetailTitle}"
+                        wrapping="true"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:FlexBox
+                        id="idAddonSnappedFlexBox"
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:FlexBox
+                            id="idAddonSnappedInnerFlexBox"
+                            wrap="NoWrap"
+                            fitContainer="true"
+                            alignItems="Center"
+                            class="sapUiTinyMarginEnd"
+                        >
+                            <m:Avatar
+                                id="idAddonSnappedAvatar"
+                                src="https://sdk.openui5.org/{products>ProductPicUrl}"
+                                displaySize="S"
+                                displayShape="Square"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <m:Title
+                                id="idDescriptionAddonTitle"
+                                text="{Description}"
+                                wrapping="true"
+                            />
+                        </m:FlexBox>
+                    </m:FlexBox>
+                </snappedHeading>
+
+                <navigationActions>
+                    <m:OverflowToolbarButton
+                        id="idAddonFullScreenOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://full-screen"
+                        press=".handleFullScreen"
+                        tooltip="{i18n>tooltipFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/fullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idAddonExitFullOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://exit-full-screen"
+                        press=".handleExitFullScreen"
+                        tooltip="{i18n>tooltipExitFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/exitFullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idAddonCloseOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press=".handleClose"
+                        tooltip="{i18n>tooltipCloseColumn}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </navigationActions>
+
+                <actions>
+                    <m:ToggleButton
+                        id="idEditAddonToggleButton"
+                        text="{i18n>actionEdit}"
+                        type="Emphasized"
+                        press=".onEditToggleButtonPress"
+                    />
+                    <m:Button
+                        id="idActionAddonButton"
+                        icon="sap-icon://action"
+                        type="Transparent"
+                    />
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox
+                id="idAddonHeaderFlexBox"
+                wrap="Wrap"
+                fitContainer="true"
+                alignItems="Stretch"
+            >
+                <m:Avatar
+                    id="idAddonHeaderAvatar"
+                    src="https://sdk.openui5.org/{products>ProductPicUrl}"
+                    displaySize="L"
+                    displayShape="Square"
+                    class="sapUiTinyMarginEnd"
+                />
+                <m:VBox
+                    id="idAddonHeaderInfoVBox"
+                    class="sapUiSmallMarginEnd"
+                >
+                    <m:Label
+                        id="idTechnicalNameLabel"
+                        text="{i18n>addonDetailFieldTechName}"
+                    />
+                    <m:Title
+                        id="idTechnicalNameTitle"
+                        text="{TechnicalName}"
+                    />
+                </m:VBox>
+                <m:ObjectStatus
+                    id="idInstallationStatusObjectStatus"
+                    title="{i18n>addonDetailFieldStatus}"
+                    text="{InstallationStatus}"
+                    state="{= ${InstallationStatus} === 'Installed' ? 'Success' : 'Warning' }"
+                />
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection
+                id="idAddonObjectPageSection"
+                title="{i18n>addonDetailSectionGeneral}"
+            >
+                <subSections>
+                    <ObjectPageSubSection id="idAddonObjectPageSubSection">
+                        <blocks>
+                            <form:SimpleForm
+                                id="idAddonSimpleForm"
+                                maxContainerCols="2"
+                                editable="{viewState>/isEditable}"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="2"
+                                columnsM="2"
+                            >
+                                <form:content>
+                                    <m:Label
+                                        id="idAddOnIDLabel"
+                                        text="{i18n>addonDetailFieldID}"
+                                    />
+                                    <m:Input
+                                        id="idNodeIDAddonInput"
+                                        value="{NodeID}"
+                                        editable="false"
+                                    />
+
+                                    <m:Label
+                                        id="idDescriptionAddonLabel"
+                                        text="{i18n>addonDetailFieldDescription}"
+                                    />
+                                    <m:Input
+                                        id="idDescriptionAddonInput"
+                                        value="{Description}"
+                                        editable="{= ${viewState>/isEditable} === true }"
+                                    />
+
+                                    <m:Label
+                                        id="idTypeAddonLabel"
+                                        text="{i18n>addonDetailFieldType}"
+                                    />
+                                    <m:Input
+                                        id="idAddonTypeInput"
+                                        value="{AddonType}"
+                                        editable="{= ${viewState>/isEditable} === true }"
+                                    />
+
+                                    <m:Label
+                                        id="idCoreDependencyAddonLabel"
+                                        text="{i18n>addonDetailFieldDependency}"
+                                    />
+                                    <m:Input
+                                        id="idDependencyAddonInput"
+                                        value="{Dependency}"
+                                        editable="{= ${viewState>/isEditable} === true }"
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+
+        <footer>
+            <m:OverflowToolbar id="idAddonFooterOverflowToolbar">
+                <m:ToolbarSpacer id="idAddonFooterToolbarSpacer" />
+                <m:Button
+                    id="idSaveAddonButton"
+                    type="Accept"
+                    text="{i18n>actionSave}"
+                />
+                <m:Button
+                    id="idCancelAddonButton"
+                    type="Reject"
+                    text="{i18n>actionCancel}"
+                    press=".onCancelButtonPress"
+                />
+            </m:OverflowToolbar>
+        </footer>
+    </ObjectPageLayout>
+</mvc:View>

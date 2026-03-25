@@ -1,0 +1,277 @@
+<mvc:View
+    controllerName="projectmonitor.controller.ProductDetail"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+>
+    <ObjectPageLayout
+        id="idProductObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle id="idObjectPageDynamicHeaderTitle">
+                <expandedHeading>
+                    <m:Title
+                        id="idSoftwareSpecificationsTitle"
+                        text="{i18n>productDetailTitle}"
+                        wrapping="true"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:FlexBox
+                        id="idProductSnappedFlexBox"
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:FlexBox
+                            id="idProductSnappedInnerFlexBox"
+                            wrap="NoWrap"
+                            fitContainer="true"
+                            alignItems="Center"
+                            class="sapUiTinyMarginEnd"
+                        >
+                            <m:Avatar
+                                id="idProductSnappedAvatar"
+                                src="https://sdk.openui5.org/{products>ProductPicUrl}"
+                                displaySize="S"
+                                displayShape="Square"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <m:Title
+                                id="idDescriptionSnappedTitle"
+                                text="{Description}"
+                                wrapping="true"
+                            />
+                        </m:FlexBox>
+                    </m:FlexBox>
+                </snappedHeading>
+
+                <navigationActions>
+                    <m:OverflowToolbarButton
+                        id="idFullScreenOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://full-screen"
+                        press=".handleFullScreen"
+                        tooltip="{i18n>tooltipFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/fullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idExitFullOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://exit-full-screen"
+                        press=".handleExitFullScreen"
+                        tooltip="{i18n>tooltipExitFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/exitFullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idCloseOverflowToolbarButton"
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press=".handleClose"
+                        tooltip="{i18n>tooltipCloseColumn}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </navigationActions>
+
+                <actions>
+                    <m:ToggleButton
+                        id="idEditProductToggleButton"
+                        text="{i18n>actionEdit}"
+                        type="Emphasized"
+                        press=".onEditToggleButtonPress"
+                    />
+                    <m:Button
+                        id="idActionProductButton"
+                        icon="sap-icon://action"
+                        type="Transparent"
+                    />
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox
+                id="idProductHeaderContentFlexBox"
+                wrap="Wrap"
+                fitContainer="true"
+                alignItems="Stretch"
+            >
+                <m:Avatar
+                    id="idProductHeaderAvatar"
+                    src="https://sdk.openui5.org/{products>ProductPicUrl}"
+                    displaySize="L"
+                    displayShape="Square"
+                    class="sapUiTinyMarginEnd"
+                />
+                <m:HBox
+                    id="idProductHeaderHBox"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <m:VBox id="idProductHeaderVBox">
+                        <m:Title
+                            id="idDescriptionTitle"
+                            text="{parts: [{path: 'i18n>productDetailHeaderDesc'}, {path: 'Description'}], formatter: 'sap.base.strings.formatMessage'}"
+                        />
+                        <m:Text
+                            id="idProductHeaderSoftwareText"
+                            text="{parts: [{path: 'i18n>productDetailHeaderID'}, {path: 'SoftwareID'}], formatter: 'sap.base.strings.formatMessage'}"
+                        />
+                    </m:VBox>
+                    <m:ObjectStatus
+                        id="idMaintenanceStatusObjectStatus"
+                        text="{MaintenanceStatus}"
+                        state="{= ${MaintenanceStatus} === 'Supported' ? 'Success' : 'Error' }"
+                        inverted="true"
+                    />
+                </m:HBox>
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection
+                id="idObjectPageSection"
+                title="{i18n>productDetailSectionTech}"
+            >
+                <subSections>
+                    <ObjectPageSubSection id="idObjectPageSubSection">
+                        <blocks>
+                            <form:SimpleForm
+                                id="idProductSimpleForm"
+                                maxContainerCols="2"
+                                editable="{= ${viewState>/isEditable} === true }"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <m:Label
+                                        id="idVersionLabel"
+                                        text="{i18n>productDetailFieldVersion}"
+                                    />
+                                    <m:Input
+                                        id="idSoftwareVersionInput"
+                                        value="{SoftwareVersion}"
+                                        valueLiveUpdate="true"
+                                        editable="{= ${viewState>/isEditable} === true }"
+                                    />
+
+                                    <m:Label
+                                        id="idTechStackLabel"
+                                        text="{i18n>productDetailFieldTechStack}"
+                                    />
+                                    <m:Input
+                                        id="idTechStackInput"
+                                        value="{TechStack}"
+                                        valueLiveUpdate="true"
+                                        editable="{= ${viewState>/isEditable} === true }"
+                                    />
+
+                                    <m:Label
+                                        id="idDeploymentLabel"
+                                        text="{i18n>productDetailFieldDeployment}"
+                                    />
+                                    <m:Input
+                                        id="idDeploymentModelInput"
+                                        value="{DeploymentModel}"
+                                        valueLiveUpdate="true"
+                                        editable="{= ${viewState>/isEditable} === true }"
+                                    />
+
+                                    <core:Title
+                                        id="idLifeCycleLegalTitle"
+                                        text="{i18n>productDetailGroupLifeCycle}"
+                                    />
+
+                                    <m:Label
+                                        id="idReleaseDateLabel"
+                                        text="{i18n>productDetailFieldReleaseDate}"
+                                    />
+                                    <m:Text
+                                        id="idReleaseDateText"
+                                        text="{path: 'ReleaseDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium'}}"
+                                    />
+
+                                    <m:Label
+                                        id="idLicenseModelLabel"
+                                        text="{i18n>productDetailFieldLicense}"
+                                    />
+                                    <m:ObjectStatus
+                                        id="idLicenseTypeObjectStatus"
+                                        text="{LicenseType}"
+                                        inverted="true"
+                                        state="Indication05"
+                                        icon="{= ${LicenseType} === 'Enterprise' ? 'sap-icon://enterprise' : 'sap-icon://certificate' }"
+                                    />
+
+                                    <m:Label
+                                        id="idManualsLabel"
+                                        text="{i18n>productDetailFieldManuals}"
+                                    />
+
+                                    <m:HBox
+                                        id="idManualsContainerHBox"
+                                        renderType="Bare"
+                                        alignItems="Center"
+                                    >
+                                        <m:items>
+                                            <m:Link
+                                                id="idViewTechnicalDocumentationLink"
+                                                text="{i18n>productDetailLinkDocumentation}"
+                                                href="{DocumentationLink}"
+                                                target="_blank"
+                                                visible="{= ${viewState>/isEditable} !== true }"
+                                            />
+
+                                            <m:Input
+                                                id="idDocumentationLinkInput"
+                                                value="{DocumentationLink}"
+                                                valueLiveUpdate="true"
+                                                placeholder="{i18n>productDetailPlaceholderLink}"
+                                                visible="{= ${viewState>/isEditable} === true }"
+                                                width="100%"
+                                            />
+                                        </m:items>
+                                    </m:HBox>
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+
+        <footer>
+            <m:OverflowToolbar id="idProductFooterOverflowToolbar">
+                <m:ToolbarSpacer id="idProductToolbarSpacer" />
+                <m:Button
+                    id="idSaveProductButton"
+                    type="Accept"
+                    text="{i18n>actionSave}"
+                    press=".onSaveButtonPress"
+                />
+                <m:Button
+                    id="idCancelProductButton"
+                    type="Reject"
+                    text="{i18n>actionCancel}"
+                    press=".onCancelButtonPress"
+                />
+            </m:OverflowToolbar>
+        </footer>
+    </ObjectPageLayout>
+</mvc:View>

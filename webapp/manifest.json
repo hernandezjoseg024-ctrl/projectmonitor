@@ -1,0 +1,152 @@
+{
+    "_version": "1.38.0",
+    "sap.app": {
+        "id": "projectmonitor",
+        "type": "application",
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZPROJECT_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml"
+                }
+            }
+        },
+        "sourceTemplate": {
+            "id": "@sap/ux-app-migrator:freestyle",
+            "version": "1.20.2",
+            "toolsId": "e0b1836e-f972-4187-b5e0-8e676b73f068"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "projectmonitor.i18n.i18n"
+                }
+            },
+            "mainView": {
+                "type": "sap.ui.model.json.JSONModel"
+            }
+        },
+        "rootView": {
+            "viewName": "projectmonitor.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        },
+        "flexEnabled": true,
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "dependencies": {
+            "minUI5Version": "1.98.0",
+            "libs": {
+                "sap.f": {},
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.uxap": {},
+                "sap.ui.table": {}
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.f.routing.Router",
+                "type": "View",
+                "viewType": "XML",
+                "path": "projectmonitor.view",
+                "controlId": "idFlexibleColumnLayout",
+                "transition": "slide",
+                "bypassed": {
+                    "target": "master"
+                },
+                "async": true
+            },
+            "routes": [
+                {
+                    "pattern": "",
+                    "name": "master",
+                    "target": [
+                        "master"
+                    ]
+                },
+                {
+                    "pattern": "projectdetail/{projectId}/{layout}",
+                    "name": "projectdetail",
+                    "target": [
+                        "master",
+                        "projectdetail"
+                    ]
+                },
+                {
+                    "pattern": "productdetail/{productId}/{layout}",
+                    "name": "productdetail",
+                    "target": [
+                        "master",
+                        "productdetail"
+                    ]
+                },
+                {
+                    "pattern": "addondetail/{addonId}/{layout}",
+                    "name": "addondetail",
+                    "target": [
+                        "master",
+                        "addondetail"
+                    ]
+                },
+                {
+                    "pattern": "customizingdetail/{customizingId}/{layout}",
+                    "name": "customizingdetail",
+                    "target": [
+                        "master",
+                        "customizingdetail"
+                    ]
+                }
+            ],
+            "targets": {
+                "master": {
+                    "viewId": "master",
+                    "viewName": "Master",
+                    "controlAggregation": "beginColumnPages"
+                },
+                "projectdetail": {
+                    "viewId": "projectdetail",
+                    "viewName": "ProjectDetail",
+                    "controlAggregation": "midColumnPages"
+                },
+                "productdetail": {
+                    "viewId": "productdetail",
+                    "viewName": "ProductDetail",
+                    "controlAggregation": "midColumnPages"
+                },
+                "addondetail": {
+                    "viewId": "addondetail",
+                    "viewName": "AddOnDetail",
+                    "controlAggregation": "midColumnPages"
+                },
+                "customizingdetail": {
+                    "viewId": "customizingdetail",
+                    "viewName": "CustomizingDetail",
+                    "controlAggregation": "midColumnPages"
+                }
+            }
+        }
+    }
+}

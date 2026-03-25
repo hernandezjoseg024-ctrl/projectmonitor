@@ -1,0 +1,237 @@
+<mvc:View
+    controllerName="projectmonitor.controller.CustomizingDetail"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+>
+    <ObjectPageLayout
+        id="idCustomizingObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle id="idCustomizingHeaderTitle">
+                <expandedHeading>
+                    <m:Title
+                        id="idCustomizingTitle"
+                        text="{i18n>customizingDetailTitle}"
+                        wrapping="true"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:FlexBox
+                        id="idCustomizingSnappedFlexBox"
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:FlexBox
+                            id="idCustomizingSnappedInnerFlexBox"
+                            wrap="NoWrap"
+                            fitContainer="true"
+                            alignItems="Center"
+                            class="sapUiTinyMarginEnd"
+                        >
+                            <m:Avatar
+                                id="idCustomizingSnappedAvatar"
+                                src="sap-icon://settings"
+                                displaySize="S"
+                                displayShape="Square"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <m:Title
+                                id="idCustomizingDescriptionSnappedTitle"
+                                text="{Description}"
+                                wrapping="true"
+                            />
+                        </m:FlexBox>
+                    </m:FlexBox>
+                </snappedHeading>
+
+                <navigationActions>
+                    <m:OverflowToolbarButton
+                        id="idCustomizingFullScreenButton"
+                        type="Transparent"
+                        icon="sap-icon://full-screen"
+                        press=".handleFullScreen"
+                        tooltip="{i18n>tooltipFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/fullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idCustomizingExitFullButton"
+                        type="Transparent"
+                        icon="sap-icon://exit-full-screen"
+                        press=".handleExitFullScreen"
+                        tooltip="{i18n>tooltipExitFullScreen}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/exitFullScreen} !== null }"
+                    />
+                    <m:OverflowToolbarButton
+                        id="idCustomizingCloseButton"
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press=".handleClose"
+                        tooltip="{i18n>tooltipCloseColumn}"
+                        visible="{= ${viewState>/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </navigationActions>
+
+                <actions>
+                    <m:ToggleButton
+                        id="idEditCustomizingToggleButton"
+                        text="{i18n>actionEdit}"
+                        type="Emphasized"
+                        press=".onEditToggleButtonPress"
+                    />
+                    <m:Button
+                        id="idActionCustomizingButton"
+                        icon="sap-icon://action"
+                        type="Transparent"
+                    />
+                </actions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:FlexBox
+                id="idCustomizingHeaderContentFlexBox"
+                wrap="Wrap"
+                fitContainer="true"
+                alignItems="Stretch"
+            >
+                <m:Avatar
+                    id="idCustomizingHeaderAvatar"
+                    src="sap-icon://wrench"
+                    displaySize="L"
+                    displayShape="Square"
+                    class="sapUiTinyMarginEnd"
+                />
+                <m:HBox
+                    id="idCustomizingHeaderHBox"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <m:VBox id="idCustomizingHeaderVBox">
+                        <m:Title
+                            id="idCustomizingDescriptionTitle"
+                            text="{Description}"
+                        />
+                        <m:Text
+                            id="idCustomizingTechnicalNameText"
+                            text="{i18n>customizingDetailFieldTechName}: {TechnicalName}"
+                        />
+                    </m:VBox>
+                    <m:ObjectStatus
+                        id="idInstallationStatusStatus"
+                        text="{InstallationStatus}"
+                        state="{= ${InstallationStatus} === 'Installed' || ${InstallationStatus} === 'Active' ? 'Success' : 'Warning' }"
+                        inverted="true"
+                        class="sapUiSmallMarginBegin"
+                    />
+                </m:HBox>
+            </m:FlexBox>
+        </headerContent>
+
+        <sections>
+            <ObjectPageSection
+                id="idCustomizingSection"
+                title="{i18n>customizingDetailSectionConfig}"
+            >
+                <subSections>
+                    <ObjectPageSubSection id="idCustomizingSubSection">
+                        <blocks>
+                            <form:SimpleForm
+                                id="idCustomizingSimpleForm"
+                                maxContainerCols="2"
+                                editable="{viewState>/isEditable}"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <core:Title id="idBasicInfoTitle" text="{i18n>customizingDetailBasicInfo}" />
+                                    
+                                    <m:Label id="idAddonTypeLabel" text="{i18n>customizingDetailFieldType}" />
+                                    <m:Input
+                                        id="idAddonTypeInput"
+                                        value="{AddonType}"
+                                        valueLiveUpdate="true"
+                                        editable="{viewState>/isEditable}"
+                                    />
+
+                                    <m:Label id="idTechnicalNameLabel" text="{i18n>customizingDetailFieldTechName}" />
+                                    <m:Input
+                                        id="idTechnicalNameInput"
+                                        value="{TechnicalName}"
+                                        valueLiveUpdate="true"
+                                        editable="{viewState>/isEditable}"
+                                    />
+
+                                    <core:Title id="idAdvancedConfigTitle" text="{i18n>customizingDetailSystemContext}" />
+
+                                    <m:Label id="idDependencyLabel" text="{i18n>customizingDetailFieldDependency}" />
+                                    <m:Input
+                                        id="idDependencyInput"
+                                        value="{Dependency}"
+                                        valueLiveUpdate="true"
+                                        editable="{viewState>/isEditable}"
+                                    />
+
+                                    <m:Label id="idMemoryUsageLabel" text="{i18n>customizingDetailFieldMemory}" />
+                                    <m:Input
+                                        id="idMemoryUsageInput"
+                                        value="{MemoryUsage}"
+                                        valueLiveUpdate="true"
+                                        editable="{viewState>/isEditable}"
+                                    />
+
+                                    <m:Label id="idInstallationStatusLabel" text="{i18n>customizingDetailFieldStatus}" />
+                                    <m:Select
+                                        id="idInstallationStatusSelect"
+                                        selectedKey="{InstallationStatus}"
+                                        enabled="{viewState>/isEditable}"
+                                    >
+                                        <core:Item key="Installed" text="{i18n>statusInstalled}" />
+                                        <core:Item key="Active" text="{i18n>statusActive}" />
+                                        <core:Item key="Pending" text="{i18n>statusPending}" />
+                                        <core:Item key="Error" text="{i18n>statusError}" />
+                                    </m:Select>
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+
+        <footer>
+            <m:OverflowToolbar id="idCustomizingFooterToolbar">
+                <m:ToolbarSpacer id="idCustomizingFooterSpacer" />
+                <m:Button
+                    id="idSaveCustomizingButton"
+                    type="Accept"
+                    text="{i18n>actionSave}"
+                    press=".onSaveButtonPress"
+                />
+                <m:Button
+                    id="idCancelCustomizingButton"
+                    type="Reject"
+                    text="{i18n>actionCancel}"
+                    press=".onCancelButtonPress"
+                />
+            </m:OverflowToolbar>
+        </footer>
+    </ObjectPageLayout>
+</mvc:View>

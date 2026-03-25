@@ -1,0 +1,74 @@
+<mvc:View
+    controllerName="projectmonitor.controller.Master"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table">  
+    
+    <f:DynamicPage id="idDynamicPage" toggleHeaderOnTitleClick="false">
+        
+        <f:title>
+            <f:DynamicPageTitle id="idDynamicPageTitle">
+                <f:heading>
+                    <Title id="idProjectMonitorTitle" text="{i18n>masterTitle}"/> 
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox id="idVBox" fitContainer="true" height="100%" renderType="Bare">
+                <table:TreeTable
+                    id="idProjectTreeTable" 
+                    rows="{
+                        path: '/Nodes',
+                        parameters: {
+                            countMode: 'Inline',
+                            numberOfExpandedLevels: 2,
+                            treeAnnotationProperties: {
+                                hierarchyLevelFor: 'HierarchyLevel',
+                                hierarchyNodeFor: 'NodeID',
+                                hierarchyParentNodeFor: 'ParentNodeID',
+                                hierarchyDrillStateFor: 'DrillState'
+                            }
+                        }
+                    }"
+                    selectionMode="Single"
+                    enableSelectAll="false"
+                    rowSelectionChange="onTreeTableRowSelectionChange">
+                    
+                    <table:columns>
+                        <table:Column id="idColumn" width="65%">
+                            <Label id="idProjectStructureLabel" text="{i18n>masterColumnStructure}"/>
+                            <table:template>
+                                <HBox id="idHBox" alignItems="Center">
+                                    <core:Icon id="idIcon" 
+                                        src="{= ${HierarchyLevel} === 0 ? 'sap-icon://folder-blank' : 'sap-icon://product' }" 
+                                        class="sapUiTinyMarginEnd"
+                                        color="Default"/>
+                                    <Text id="idDescriptionText" text="{Description}" wrapping="false"/>
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column id="idTableColumn" width="35%" hAlign="End">
+                            <Label id="idProgressLabel" text="{i18n>masterColumnProgress}"/>
+                            <table:template>
+                                <ProgressIndicator id="idProgressIndicator"
+                                    visible="{= ${HierarchyLevel} === 0 }"
+                                    percentValue="{Progress}"
+                                    displayValue="{Progress}%"
+                                    showValue="true"
+                                    state="{= ${Progress} > 75 ? 'Success' : (${Progress} > 40 ? 'Warning' : 'Error') }"
+                                    height="1.3rem"
+                                    class="sapUiTinyMarginTopBottom"/>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    
+                </table:TreeTable>
+            </VBox>
+        </f:content>
+
+    </f:DynamicPage>
+</mvc:View>
